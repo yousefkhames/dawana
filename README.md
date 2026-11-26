@@ -25,6 +25,7 @@ When three siblings look after a grandmother and a grandfather, the questions re
 - **Heads-up on same-time doses** for one person (a note to check with the doctor or pharmacist, never advice).
 - **History.** 7 day, 30 day or all-time log, CSV export, JSON backup and restore, printable day sheet.
 - **Arabic and English** with full right-to-left layout, Arabic digits, mobile-first design.
+- **Installable and offline.** A service worker caches the app after the first visit, so it opens and works without a connection and can be added to the home screen.
 
 ## Tech
 
