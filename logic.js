@@ -8,6 +8,7 @@
   function parseDate(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 0, 0, 0, 0); }
   function addDays(s, n) { var d = parseDate(s); d.setDate(d.getDate() + n); return dateStr(d); }
   function minutes(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
+  function validDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && dateStr(parseDate(s)) === s; }
   function validTime(t) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(t || ''); }
   function doseKey(medId, date, time) { return medId + '|' + date + '|' + time; }
   function uid(prefix) { return prefix + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3); }
@@ -111,7 +112,16 @@
     for (var j = 0; j < o.meds.length; j++) {
       var m = o.meds[j];
       if (!m || typeof m.id !== 'string' || typeof m.name !== 'string' || !ids[m.recipient] || !Array.isArray(m.times)) return 'bad medication';
-      for (var k = 0; k < m.times.length; k++) if (!validTime(m.times[k].t)) return 'bad time';
+      for (var k = 0; k < m.times.length; k++) if (!m.times[k] || !validTime(m.times[k].t)) return 'bad time';
+      if (m.days != null && (!Array.isArray(m.days) || m.days.some(function (d) { return d !== (d | 0) || d < 0 || d > 6; }))) return 'bad days';
+      if (m.start && !validDate(m.start)) return 'bad start';
+      if (m.end && !validDate(m.end)) return 'bad end';
+    }
+    for (var lk in o.log) {
+      if (!Object.prototype.hasOwnProperty.call(o.log, lk)) continue;
+      var e = o.log[lk];
+      if (!e || typeof e !== 'object' || (e.status !== 'taken' && e.status !== 'skipped')) return 'bad log entry';
+      var kp = lk.split('|'); if (kp.length !== 3 || !validDate(kp[1]) || !validTime(kp[2])) return 'bad log key';
     }
     return '';
   }

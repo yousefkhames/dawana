@@ -279,8 +279,8 @@
     else if (e.target.id === 'range') { ui.logRange = e.target.value; render(); }
     else if (e.target.id === 'restore' && e.target.files[0]) {
       var rd = new FileReader(); rd.onload = function () {
-        try { var o = JSON.parse(rd.result); if (L.validateState(o)) throw 0; o.lang = o.lang === 'ar' ? 'ar' : 'en'; state = o; save(); render(); toast(t('importOk')); } catch (x) { toast(t('importBad')); }
-      }; rd.readAsText(e.target.files[0]);
+        try { var o = JSON.parse(rd.result); if (L.validateState(o)) throw 0; o.lang = o.lang === 'ar' ? 'ar' : 'en'; if ((state.meds.length || Object.keys(state.log).length) && !confirm(t('confirmImport'))) { return; } state = o; save(); render(); toast(t('importOk')); } catch (x) { toast(t('importBad')); }
+      }; rd.readAsText(e.target.files[0]); e.target.value = '';
     }
   });
   window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });

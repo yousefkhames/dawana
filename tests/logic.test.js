@@ -55,3 +55,15 @@ t('validateState accepts sample, rejects junk', () => {
 });
 t('sample JSON roundtrip valid', () => { assert.strictEqual(L.validateState(JSON.parse(JSON.stringify(S()))), ''); });
 console.log(n + ' tests passed');
+
+// round 2: stricter import validation
+{
+  const base = () => JSON.parse(JSON.stringify(L.sample('2026-11-26')));
+  let s = base(); s.log['m1|2026-11-25|08:00'] = { status: 'weird' }; assert.ok(L.validateState(s), 'unknown log status rejected');
+  s = base(); s.log['garbage'] = { status: 'taken' }; assert.ok(L.validateState(s), 'bad log key rejected');
+  s = base(); s.meds[0].days = [9]; assert.ok(L.validateState(s), 'weekday 9 rejected');
+  s = base(); s.meds[0].start = '2026-02-30'; assert.ok(L.validateState(s), 'impossible start date rejected');
+  s = base(); s.meds[0].times = [null]; assert.ok(L.validateState(s), 'null time slot rejected');
+  assert.strictEqual(L.validateState(base()), '', 'sample still valid');
+  console.log('ok stricter import validation');
+}

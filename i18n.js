@@ -17,7 +17,7 @@ window.I18N = {
   remOverdue:'Missed or late', remNext:'Coming up in the next 24 hours', remNone:'Nothing waiting. All caught up.', in:'in {m}', ago:'{m} ago', tomorrow:'Tomorrow', yesterday:'Yesterday',
   notifOn:'Turn on alerts while this tab is open', notifOff:'Alerts are on', notifDenied:'Alerts are blocked in the browser settings', notifNote:'Alerts only work while Dawana is open in a tab. There is no server and nothing runs in the background.',
   logRange7:'Last 7 days', logRange30:'Last 30 days', logAll:'All time', exportCsv:'Export CSV', backup:'Back up (JSON)', restore:'Restore backup', clearAll:'Erase all data', logEmpty:'No doses logged yet.',
-  confirmDelete:'Delete this? This cannot be undone.', confirmErase:'Erase everything stored in this browser?', importBad:'That file is not a valid Dawana backup.', importOk:'Backup restored.',
+  confirmDelete:'Delete this? This cannot be undone.', confirmErase:'Erase everything stored in this browser?', importBad:'That file is not a valid Dawana backup.', importOk:'Backup restored.', confirmImport:'Importing replaces all medications and history stored in this browser. Continue?',
   privacy:'Everything stays in this browser (localStorage). Nothing is uploaded. Use Back up to move it to another phone.',
   weekdays:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], lang:'العربية', date:'Date', scheduled:'Scheduled', status:'Status', person:'Person', medication:'Medication', by:'By',
   careWho:'Who is on duty', carerLoad:'{n} doses today', mins:'{m} min', hrs:'{h} h', openNow:'Log dose', saved:'Saved', stats7:'Last 7 days', onTime:'taken', missed:'missed', skippedN:'skipped'
@@ -40,7 +40,7 @@ window.I18N = {
   remOverdue:'فاتت أو متأخرة', remNext:'جاية في أول ٢٤ ساعة', remNone:'مفيش حاجة مستنية. كله تمام.', in:'بعد {m}', ago:'من {m}', tomorrow:'بكرة', yesterday:'امبارح',
   notifOn:'فعّل التنبيهات والصفحة مفتوحة', notifOff:'التنبيهات شغالة', notifDenied:'التنبيهات محظورة من إعدادات المتصفح', notifNote:'التنبيهات بتشتغل بس والتطبيق مفتوح في تبويب. مفيش سيرفر ومفيش حاجة بتشتغل في الخلفية.',
   logRange7:'آخر ٧ أيام', logRange30:'آخر ٣٠ يوم', logAll:'كل الفترة', exportCsv:'تصدير CSV', backup:'نسخة احتياطية (JSON)', restore:'استرجاع نسخة', clearAll:'مسح كل البيانات', logEmpty:'لسه مفيش جرعات متسجلة.',
-  confirmDelete:'حذف؟ مش هينفع ترجع.', confirmErase:'مسح كل اللي متخزن في المتصفح ده؟', importBad:'الملف ده مش نسخة دواؤنا صحيحة.', importOk:'تم استرجاع النسخة.',
+  confirmDelete:'حذف؟ مش هينفع ترجع.', confirmErase:'مسح كل اللي متخزن في المتصفح ده؟', importBad:'الملف ده مش نسخة دواؤنا صحيحة.', confirmImport:'الاستيراد هيستبدل كل الأدوية والسجل المتخزن في المتصفح ده. تكمّل؟', importOk:'تم استرجاع النسخة.',
   privacy:'كل حاجة بتتخزن في المتصفح ده بس (localStorage). مفيش حاجة بتترفع. استخدم النسخة الاحتياطية للنقل لموبايل تاني.',
   weekdays:['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'], lang:'English', date:'التاريخ', scheduled:'الميعاد', status:'الحالة', person:'الشخص', medication:'الدواء', by:'بواسطة',
   careWho:'مين المسؤول', carerLoad:'{n} جرعات النهارده', mins:'{m} د', hrs:'{h} س', openNow:'سجّل جرعة', saved:'اتحفظ', stats7:'آخر ٧ أيام', onTime:'اتاخدت', missed:'فاتت', skippedN:'اتخطت'

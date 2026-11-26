@@ -37,9 +37,10 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no server, no track
 
 ```bash
 npm install          # only needed for the browser test
-npm test             # 16 unit tests
+npm test             # 17 unit test groups
 python3 -m http.server 8123 &
 npm run e2e          # real Chrome click-through (22 checks)
+npm i puppeteer-core && node tests/flow.js http://localhost:8123/   # data flow: backup, erase, restore, hostile and invalid files, replace prompt (13 checks)
 ```
 
 ## Honest limits
