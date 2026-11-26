@@ -1,0 +1,1 @@
+{"name":"dawana","version":"1.0.0","description":"Family medication coordinator: who gives which dose, and when.","license":"MIT","scripts":{"test":"node tests/logic.test.js","e2e":"node tests/e2e.js http://localhost:8123/"},"devDependencies":{"puppeteer-core":"^25.0.0"}}
