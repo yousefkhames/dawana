@@ -11,6 +11,15 @@
 <img src="docs/shots/log.png" width="19%" alt="Dose log">
 </p>
 
+## Screenshots
+
+Captured from the live site (https://yousefkhames.github.io/dawana/).
+
+<p>
+  <img src="docs/screenshots/live-desktop.png" alt="dawana desktop view" width="640">
+  <img src="docs/screenshots/live-mobile.png" alt="dawana mobile view" width="200">
+</p>
+
 ## The problem
 
 When three siblings look after a grandmother and a grandfather, the questions repeat all day. Did anyone give the morning tablet? Whose turn is the evening eye drop? Dawana is one shared page that answers them: every dose, who is meant to give it, and whether it was given.
